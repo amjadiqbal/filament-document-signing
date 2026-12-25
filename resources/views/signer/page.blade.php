@@ -22,7 +22,7 @@
 <header class="bar">
     <div class="bar__inner">
         <span class="bar__app">{{ config('app.name') }}</span>
-        <span class="bar__ref">{{ $t('reference') }} <span class="num">{{ $request->reference() }}</span></span>
+        <span class="bar__ref">{{ $t('reference') }} <span class="num" translate="no">{{ $request->reference() }}</span></span>
     </div>
 </header>
 
@@ -75,7 +75,7 @@
 
                     <div class="field">
                         <label for="ds-name">{{ $t('full_name') }}</label>
-                        <input id="ds-name" name="signed_name" type="text" autocomplete="name" required maxlength="120"
+                        <input id="ds-name" name="signed_name" type="text" autocomplete="name" spellcheck="false" required maxlength="120"
                                value="{{ old('signed_name', $signer->name) }}" data-name
                                @error('signed_name') aria-invalid="true" aria-describedby="ds-name-error" @enderror>
                         @error('signed_name')<p class="field__error" id="ds-name-error">{{ $message }}</p>@enderror
@@ -83,7 +83,7 @@
 
                     <div class="field">
                         <label for="ds-email">{{ $t('email') }}</label>
-                        <input id="ds-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"
+                        <input id="ds-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required maxlength="254"
                                value="{{ old('email') }}" aria-describedby="ds-email-hint @error('email') ds-email-error @enderror"
                                @error('email') aria-invalid="true" @enderror>
                         <p class="field__hint" id="ds-email-hint">{{ $t('email_hint') }}</p>
@@ -114,7 +114,7 @@
                     <div class="pad" id="ds-panel-type" role="tabpanel" aria-labelledby="ds-tab-type" data-panel="typed" hidden>
                         <div class="field">
                             <label for="ds-typed">{{ $t('typed_label') }}</label>
-                            <input id="ds-typed" type="text" maxlength="60" autocomplete="off" value="{{ old('signed_name', $signer->name) }}" data-typed>
+                            <input id="ds-typed" type="text" maxlength="60" autocomplete="off" spellcheck="false" value="{{ old('signed_name', $signer->name) }}" data-typed>
                         </div>
                         <div class="pad__surface pad__surface--preview" aria-hidden="true">
                             <span class="pad__typed" data-typed-preview></span>
@@ -122,7 +122,7 @@
                         </div>
                     </div>
                     @error('signature')<p class="field__error" id="ds-signature-error">{{ $message }}</p>@enderror
-                    <p class="field__error" data-pad-error hidden>{{ $t('errors.signature') }}</p>
+                    <p class="field__error" data-pad-error role="alert" hidden>{{ $t('errors.signature') }}</p>
                 </fieldset>
 
                 <div class="consent">
@@ -133,7 +133,7 @@
                 @error('consent')<p class="field__error" id="ds-consent-error">{{ $message }}</p>@enderror
 
                 <button type="submit" class="primary" data-submit>
-                    <span data-submit-label>{{ $t('sign_button') }}</span>
+                    <span data-submit-label data-busy-label="{{ $t('signing') }}">{{ $t('sign_button') }}</span>
                 </button>
 
                 <p class="fineprint">{{ $t('recorded') }}</p>

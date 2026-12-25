@@ -75,6 +75,7 @@ return [
         'typed_label' => 'Name as you sign it',
         'consent' => 'I have read this document and agree to sign it electronically. My signature, name, email address, IP address, browser and the time will be attached to the document.',
         'sign_button' => 'Sign document',
+        'signing' => 'Signing…',
         'recorded' => 'You’ll get an email with the signed copy when everyone has signed.',
         'decline_toggle' => 'Decline to sign',
         'decline_reason' => 'Tell the sender why',

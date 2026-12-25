@@ -160,14 +160,27 @@
 
         if ((method === 'drawn' && strokes.length === 0) || (method === 'typed' && text.length < 2)) {
             padError.hidden = false;
-            (method === 'drawn' ? canvas : typed).focus?.();
-            padError.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            (method === 'drawn' ? form.querySelector('[data-tab="drawn"]') : typed).focus();
+            const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            padError.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
             return;
         }
 
         submit.disabled = true;
+        submit.setAttribute('aria-busy', 'true');
+        const label = submit.querySelector('[data-submit-label]');
+        if (label && label.dataset.busyLabel) label.textContent = label.dataset.busyLabel;
         signatureInput.value = method === 'drawn' ? exportDrawn() : await exportTyped(text);
         form.submit();
+    });
+
+    // Back/forward cache: a restored page must be usable again.
+    window.addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        submit.disabled = false;
+        submit.removeAttribute('aria-busy');
+        const label = submit.querySelector('[data-submit-label]');
+        if (label) label.textContent = @json(__('filament-document-signing::signing.signer.sign_button'));
     });
 
     window.addEventListener('resize', resize);

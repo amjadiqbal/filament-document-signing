@@ -22,7 +22,8 @@
     --ease: cubic-bezier(.16, 1, .3, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+button, a, summary, label, input[type="checkbox"] { touch-action: manipulation; }
 body {
     margin: 0; background: var(--desk); color: var(--text);
     font: 400 1rem/1.5 var(--font); font-feature-settings: "cv11", "ss01";
@@ -41,7 +42,7 @@ body {
 
 .layout { max-width: 1320px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr) 400px; align-items: start; }
 .desk__head { margin-bottom: 1rem; }
-.title { margin: 0; font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
+.title { margin: 0; overflow-wrap: anywhere; font-size: 1.5rem; line-height: 1.25; font-weight: 650; letter-spacing: -.015em; text-wrap: balance; }
 .meta { margin: .375rem 0 0; color: var(--muted); font-size: .9375rem; }
 .paper { background: var(--paper); border-radius: 4px; box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 12px 32px -12px rgba(15, 23, 42, .18); overflow: hidden; }
 .paper__frame { display: block; width: 100%; height: calc(100vh - 13rem); min-height: 520px; border: 0; background: var(--paper); }
@@ -71,7 +72,7 @@ body {
 .field__error { margin: 0; font-size: .875rem; color: var(--danger); font-weight: 550; }
 
 .tabs { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; background: var(--desk); border-radius: 8px; padding: 3px; justify-self: start; }
-.tabs button { font: inherit; font-size: .9375rem; font-weight: 550; color: var(--muted); background: transparent; border: 0; border-radius: 6px; min-height: 40px; padding: 0 1.25rem; cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease); }
+.tabs button { font: inherit; font-size: .9375rem; font-weight: 550; color: var(--muted); background: transparent; border: 0; border-radius: 6px; min-height: 44px; padding: 0 1.25rem; cursor: pointer; transition: background .15s var(--ease), color .15s var(--ease); }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-selected="true"] { background: var(--paper); color: var(--text); box-shadow: 0 1px 2px rgba(15, 23, 42, .12); }
 
