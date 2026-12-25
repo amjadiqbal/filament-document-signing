@@ -56,6 +56,18 @@
   .dir .flag { left:1960px; top:780px; height:84px; padding:0 70px 0 30px; font-size:44px; }
   .dir .pen { left:1450px; top:690px; width:500px; }
   .dir .maker { left:160px; bottom:44px; font-size:24px; }
+
+  /* banners 1200x300 (light / dark) */
+  body.banner, body.banner-dark { --icon:72px; }
+  body.banner-dark { --desk:#13161A; --ink:#F4F6F8; --muted:#B4BDC8; }
+  .banner .copy, .banner-dark .copy { left:56px; top:46px; width:620px; display:grid; grid-template-columns:auto 1fr; column-gap:24px; align-items:center; }
+  .banner h1, .banner-dark h1 { font-size:46px; margin:0; }
+  .banner p.lede, .banner-dark p.lede { grid-column:1 / -1; font-size:21px; margin-top:22px; width:600px; }
+  .banner p.facts, .banner-dark p.facts { display:none; }
+  .banner .contract, .banner-dark .contract { left:760px; top:26px; width:360px; }
+  .banner .cert, .banner-dark .cert, .banner .maker, .banner-dark .maker { display:none; }
+  .banner .pen, .banner-dark .pen { left:800px; top:196px; width:190px; }
+  .banner .flag, .banner-dark .flag { left:995px; top:218px; height:38px; padding:0 30px 0 14px; font-size:20px; }
 </style></head>
 <body>
 <script>document.body.className = location.hash.slice(1) || 'hero';</script>
