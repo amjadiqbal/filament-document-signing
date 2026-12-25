@@ -12,6 +12,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -77,18 +78,24 @@ class SignerController extends Controller
     {
         $model = $this->resolve($signer, $key);
 
-        $data = $http->validate([
-            'signed_name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'string', 'max:254'],
-            'method' => ['required', 'in:drawn,typed'],
-            'signature' => ['required', 'string', 'max:600000'],
-            'consent' => ['accepted'],
-        ], [
-            'consent.accepted' => __('filament-document-signing::signing.signer.errors.consent'),
-            'signature.required' => __('filament-document-signing::signing.signer.errors.signature'),
-        ]);
+        // Errors go back to the signing page, never to "the previous URL": the PDF iframe's own GET
+        // request is stored as the previous URL, so a plain back() would open the PDF instead.
+        try {
+            $data = $http->validate([
+                'signed_name' => ['required', 'string', 'max:120'],
+                'email' => ['required', 'string', 'max:254'],
+                'method' => ['required', 'in:drawn,typed'],
+                'signature' => ['required', 'string', 'max:600000'],
+                'consent' => ['accepted'],
+            ], [
+                'consent.accepted' => __('filament-document-signing::signing.signer.errors.consent'),
+                'signature.required' => __('filament-document-signing::signing.signer.errors.signature'),
+            ]);
 
-        $this->manager->sign($model, $data['signed_name'], $data['email'], $data['method'], $data['signature'], true, $http);
+            $this->manager->sign($model, $data['signed_name'], $data['email'], $data['method'], $data['signature'], true, $http);
+        } catch (ValidationException $e) {
+            throw $e->redirectTo($model->signingUrl());
+        }
 
         return redirect()->to($model->signingUrl())->with('document-signing.done', 'signed');
     }
@@ -96,9 +103,12 @@ class SignerController extends Controller
     public function decline(Request $http, string $signer, string $key): RedirectResponse
     {
         $model = $this->resolve($signer, $key);
-        $data = $http->validate(['reason' => ['required', 'string', 'min:3', 'max:1000']]);
-
-        $this->manager->decline($model, $data['reason'], $http);
+        try {
+            $data = $http->validate(['reason' => ['required', 'string', 'min:3', 'max:1000']]);
+            $this->manager->decline($model, $data['reason'], $http);
+        } catch (ValidationException $e) {
+            throw $e->redirectTo($model->signingUrl());
+        }
 
         return redirect()->to($model->signingUrl())->with('document-signing.done', 'declined');
     }

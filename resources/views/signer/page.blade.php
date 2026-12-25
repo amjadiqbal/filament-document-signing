@@ -38,7 +38,7 @@
             </p>
         </div>
         <div class="paper">
-            <iframe class="paper__frame" src="{{ $documentUrl }}#view=FitH" title="{{ $t('document_frame', ['title' => $request->title]) }}"></iframe>
+            <iframe class="paper__frame" src="{{ $documentUrl }}#view=FitH&navpanes=0" title="{{ $t('document_frame', ['title' => $request->title]) }}"></iframe>
         </div>
         <p class="desk__open">
             <a class="link" href="{{ $documentUrl }}" target="_blank" rel="noopener noreferrer">{{ $t('open_document') }}</a>

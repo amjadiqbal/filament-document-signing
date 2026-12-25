@@ -197,13 +197,13 @@ class SendForSignatureAction extends Action
                 ->default(fn (): ?string => $record ? $this->evaluateForRecord($this->defaultMessage, $record) : $this->evaluate($this->defaultMessage)),
         ]);
 
-        $this->action(function (array $data, ?Model $record, Action $action) use ($t): void {
+        $this->action(function (array $data, ?Model $record, Action $action, mixed $livewire) use ($t): void {
             $source = $data['source'] ?? array_key_first($this->sourceOptions($record));
 
             try {
                 if ($source === 'record' && $record) {
                     $pdf = $this->renderPdf($record);
-                    $name = $this->getPdfFilename($record).'.pdf';
+                    $name = preg_replace('/(\.pdf)+$/i', '', $this->getPdfFilename($record)).'.pdf';
                 } else {
                     $file = is_array($data['file'] ?? null) ? reset($data['file']) : ($data['file'] ?? null);
                     if (! $file instanceof TemporaryUploadedFile) {
@@ -234,14 +234,21 @@ class SendForSignatureAction extends Action
                 return;
             }
 
+            $notified = $request->signers()->whereNotNull('notified_at')->get();
             $notification = Notification::make()->success()->title($t('sent'))
-                ->body($t('sent_body', ['count' => $request->signers->count()]));
+                ->body($request->order === SigningOrder::Sequential && $request->signers()->count() > 1
+                    ? $t('sent_body_sequential', ['name' => (string) $notified->first()?->getAttribute('name')])
+                    : trans_choice('filament-document-signing::signing.admin.sent_body', $notified->count(), ['count' => $notified->count()]));
 
             if ($url = SigningRequestResource::urlFor($request)) {
                 $notification->actions([Action::make('view')->label(__('filament-document-signing::signing.notifications.view'))->url($url)]);
             }
 
             $notification->send();
+
+            if (is_object($livewire) && method_exists($livewire, 'dispatch')) {
+                $livewire->dispatch('document-signing-changed');
+            }
         });
     }
 

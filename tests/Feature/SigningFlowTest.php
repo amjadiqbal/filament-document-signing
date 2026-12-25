@@ -224,3 +224,18 @@ it('refuses to finalize when the stored original was changed', function (): void
         ->and($request->fresh()->signed_path)->toBeNull()
         ->and($reported)->toContain(DocumentChanged::class);
 });
+
+it('records one document-opened event per signer every 30 minutes', function (): void {
+    $signer = $this->sendRequest()->signers->first();
+
+    $this->get($signer->documentUrl())->assertOk();
+    $this->get($signer->documentUrl())->assertOk();
+    $this->get($signer->documentUrl())->assertOk();
+
+    expect($signer->request->events()->where('type', EventType::DocumentOpened->value)->count())->toBe(1);
+
+    $this->travel(31)->minutes();
+    $this->get($signer->fresh()->documentUrl())->assertOk();
+
+    expect($signer->request->events()->where('type', EventType::DocumentOpened->value)->count())->toBe(2);
+});

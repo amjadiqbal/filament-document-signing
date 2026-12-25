@@ -114,3 +114,26 @@ it('requires a CSRF token on the real web stack', function (): void {
 it('serves the signature font with long caching', function (): void {
     $this->get(route('document-signing.font'))->assertOk()->assertHeader('Content-Type', 'font/ttf');
 });
+
+it('sends validation errors back to the signing page, not to the PDF the iframe loaded last', function (): void {
+    $signer = $this->sendRequest()->signers->first();
+    $page = $signer->signingUrl();
+
+    $this->get($page)->assertOk();
+    $this->get($signer->documentUrl())->assertOk();
+
+    $this->from($signer->documentUrl())
+        ->post($page, [
+            'signed_name' => 'Jane Fixture',
+            'email' => 'wrong@example.test',
+            'method' => 'drawn',
+            'signature' => $this->signaturePng(),
+            'consent' => '1',
+        ])
+        ->assertRedirect($page)
+        ->assertSessionHasErrors('email');
+
+    $this->from($signer->documentUrl())
+        ->post(route('document-signing.decline', ['signer' => $signer->ulid, 'key' => $signer->link_key]), ['reason' => ''])
+        ->assertForbidden();
+});

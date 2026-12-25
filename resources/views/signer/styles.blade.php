@@ -22,6 +22,7 @@
     --ease: cubic-bezier(.16, 1, .3, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 button, a, summary, label, input[type="checkbox"] { touch-action: manipulation; }
 body {
@@ -137,6 +138,19 @@ body {
     .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1.25rem; }
     .rail { position: static; }
     .paper__frame { height: 62vh; min-height: 380px; }
+}
+/* Phones: most mobile browsers can't show a PDF inside a page, so offer it as one clear button
+   and keep the signing form on the first screen. */
+@media (max-width: 640px) {
+    .paper { display: none; }
+    .desk__head { margin-bottom: .875rem; }
+    .desk__open { margin: 0; }
+    .desk__open .link {
+        display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1rem;
+        border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper);
+        font-weight: 600; text-decoration: none; color: var(--ink);
+    }
+    .desk__open .link:active { background: var(--ink-soft); }
 }
 @media (max-width: 480px) {
     .bar__inner, .layout { padding-left: 1rem; padding-right: 1rem; }

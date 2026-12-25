@@ -13,6 +13,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Model;
+use Livewire\Attributes\On;
 
 /**
  * Add to any resource whose model uses HasSigningRequests: the requests sent from this record.
@@ -25,6 +26,10 @@ class SigningRequestsRelationManager extends RelationManager
     {
         return __('filament-document-signing::signing.admin.navigation');
     }
+
+    /** Re-render when a request is sent, voided or reminded elsewhere on the page. */
+    #[On('document-signing-changed')]
+    public function refreshAfterSigningChange(): void {}
 
     public function isReadOnly(): bool
     {

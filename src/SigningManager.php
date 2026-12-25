@@ -189,6 +189,18 @@ class SigningManager
 
     public function recordDocumentOpened(Signer $signer, Request $http): void
     {
+        // The signer page reloads its PDF frame on every visit; one entry per signer every 30 minutes
+        // keeps the audit trail readable without losing the fact that they looked.
+        $recent = $signer->request->events()
+            ->where('type', EventType::DocumentOpened->value)
+            ->where('signer_id', $signer->getKey())
+            ->where('created_at', '>=', now()->subMinutes(30))
+            ->exists();
+
+        if ($recent) {
+            return;
+        }
+
         $this->log($signer->request, EventType::DocumentOpened, $signer, http: $http);
     }
 
