@@ -2,6 +2,11 @@
 
 All notable changes to `filament-document-signing` are documented here.
 
+## v1.0.1 - 2026-12-25
+
+- Signer page: with one signer the completed state now says "Signed." instead of "All 1 signers have signed".
+- CI: Composer download cache, retried installs, at most 4 parallel jobs, `composer audit`.
+
 ## v1.0.0 - 2026-12-25
 
 - Send a Record PDF or an uploaded PDF to 1–10 signers, all at once or in order.
