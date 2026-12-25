@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
         # PHP 8.2 is out: Filament needs openspout ^4.23, and the only release without advisory
         # PKSA-fzw3-cjhk-3239 (4.33.1) requires PHP 8.3.
@@ -46,8 +47,15 @@ jobs:
           composer require "laravel/framework:^${{ matrix.laravel }}.0" "filament/filament:^${{ matrix.filament }}.0" --no-update --no-interaction
           composer require --dev "orchestra/testbench:${testbench}" --no-update --no-interaction
 
-      - name: Install
-        run: composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies
+      - name: Composer download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install, retried (GitHub's download host rate-limits parallel jobs)
+        run: for i in 1 2 3; do composer update --prefer-dist --no-interaction --no-progress --with-all-dependencies && exit 0; sleep $((i * 30)); done; exit 1
 
       - name: Versions
         run: composer show | grep -E '^(laravel/framework|filament/filament|livewire/livewire|setasign/fpdi|amjadiqbal/filament-record-pdf|pestphp/pest) '
@@ -73,8 +81,18 @@ jobs:
           coverage: none
           tools: composer:v2
 
-      - name: Install
-        run: composer update --prefer-dist --no-interaction --no-progress
+      - name: Composer download cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.json') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Install, retried
+        run: for i in 1 2 3; do composer update --prefer-dist --no-interaction --no-progress && exit 0; sleep $((i * 30)); done; exit 1
+
+      - name: Composer audit
+        run: composer audit --no-dev
 
       - name: Pint
         run: vendor/bin/pint --test
