@@ -157,7 +157,7 @@
         @else
             <div class="state state--{{ $state }}" role="status">
                 <h2 class="state__title">{{ $t('state.'.$state.'.title') }}</h2>
-                <p class="state__body">{{ $t('state.'.$state.'.body', ['name' => $signer->name, 'count' => $request->signers->count(), 'signed' => $request->signedCount()]) }}</p>
+                <p class="state__body">{{ trans_choice('filament-document-signing::signing.signer.state.'.$state.'.body', $request->signers->count(), ['name' => $signer->name, 'count' => $request->signers->count(), 'signed' => $request->signedCount()]) }}</p>
                 @if ($signedUrl)
                     <a class="primary" href="{{ $signedUrl }}">{{ $t('download_signed') }}</a>
                 @endif

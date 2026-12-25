@@ -137,3 +137,17 @@ it('sends validation errors back to the signing page, not to the PDF the iframe 
         ->post(route('document-signing.decline', ['signer' => $signer->ulid, 'key' => $signer->link_key]), ['reason' => ''])
         ->assertForbidden();
 });
+
+it('words the completed state for one signer and for several', function (): void {
+    $one = $this->sendRequest([['name' => 'Jane Fixture', 'email' => 'jane@example.test']])->signers->first();
+    $this->post($one->signingUrl(), ['signed_name' => 'Jane Fixture', 'email' => 'jane@example.test', 'method' => 'drawn', 'signature' => $this->signaturePng(), 'consent' => '1']);
+
+    $this->get($one->fresh()->signingUrl())->assertOk()->assertSee('Signed. Download your copy')->assertDontSee('All 1 signers');
+
+    $request = $this->sendRequest([['name' => 'Jane Fixture', 'email' => 'jane@example.test'], ['name' => 'Sam Fixture', 'email' => 'sam@example.test']]);
+    foreach ($request->signers as $signer) {
+        $this->post($signer->signingUrl(), ['signed_name' => $signer->name, 'email' => $signer->email, 'method' => 'drawn', 'signature' => $this->signaturePng(), 'consent' => '1']);
+    }
+
+    $this->get($request->signers->first()->fresh()->signingUrl())->assertOk()->assertSee('All 2 signers have signed.');
+});

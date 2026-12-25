@@ -86,7 +86,7 @@ return [
         'you' => 'You',
         'about' => 'This is a simple electronic signature. It records who signed and when, and the document’s SHA-256 fingerprint shows later if the file was changed. It is not a certificate-based digital signature.',
         'state' => [
-            'completed' => ['title' => 'Document signed', 'body' => 'All :count signers have signed. Download your copy with the signature certificate. It’s also on its way by email.'],
+            'completed' => ['title' => 'Document signed', 'body' => '{1} Signed. Download your copy with the signature certificate. It’s also on its way by email.|[2,*] All :count signers have signed. Download your copy with the signature certificate. It’s also on its way by email.'],
             'signed' => ['title' => 'Thanks, you’ve signed', 'body' => ':signed of :count signers have signed. You’ll get the finished copy by email when everyone has.'],
             'you-declined' => ['title' => 'You declined this document', 'body' => 'The sender has been told and given your reason.'],
             'declined' => ['title' => 'This document was declined', 'body' => 'Another signer declined it, so it can’t be signed any more.'],
