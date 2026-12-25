@@ -28,6 +28,7 @@ class ReplaceSigningLinkAction extends Action
             ->icon(Heroicon::OutlinedArrowPath)
             ->color('gray')
             ->requiresConfirmation()
+            ->modalIconColor('gray')
             ->modalDescription($t('replace_link_body'))
             ->visible(fn (Signer $record): bool => $record->request->isOpen() && $record->status->isPending())
             ->authorize(fn (Signer $record): bool => Gate::forUser(Authorizer::user())->allows('replaceLink', $record->request))

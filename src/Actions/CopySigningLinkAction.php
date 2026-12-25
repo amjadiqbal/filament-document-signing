@@ -35,7 +35,7 @@ class CopySigningLinkAction extends Action
             ->modalHeading(fn (Signer $record): string => $t('copy_link_heading', ['name' => $record->name]))
             ->modalDescription(fn (Signer $record): string => $t('copy_link_body', ['name' => $record->name]))
             ->modalSubmitAction(false)
-            ->modalCancelActionLabel(__('filament-actions::modal.actions.close.label'))
+            ->modalCancelActionLabel(__('filament-document-signing::signing.admin.close'))
             ->fillForm(function (Signer $record): array {
                 $user = Authorizer::user();
 

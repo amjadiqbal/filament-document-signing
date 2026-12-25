@@ -179,6 +179,7 @@ return [
     ],
 
     'admin' => [
+        'close' => 'Close',
         'navigation' => 'Signing requests',
         'model' => 'signing request',
         'models' => 'signing requests',

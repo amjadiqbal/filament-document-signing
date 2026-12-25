@@ -111,8 +111,8 @@ class SigningRequestResource extends Resource
         $t = fn (string $key) => __('filament-document-signing::signing.admin.'.$key);
 
         return $schema->components([
-            Section::make($t('details'))->columns(3)->schema([
-                TextEntry::make('title')->label($t('title'))->columnSpan(2),
+            Section::make($t('details'))->columnSpanFull()->columns(['default' => 1, 'sm' => 2, 'lg' => 4])->schema([
+                TextEntry::make('title')->label($t('title'))->columnSpan(['default' => 1, 'sm' => 2, 'lg' => 3]),
                 TextEntry::make('status')->label($t('status'))->badge(),
                 TextEntry::make('order')->label($t('order')),
                 TextEntry::make('progress')->label($t('progress'))
@@ -124,7 +124,7 @@ class SigningRequestResource extends Resource
                 TextEntry::make('message')->label($t('message'))->columnSpanFull()->placeholder('—'),
                 TextEntry::make('void_reason')->label($t('void_reason'))->columnSpanFull()->visible(fn (SigningRequest $record): bool => filled($record->void_reason)),
             ]),
-            Section::make($t('hashes'))->columns(1)->collapsible()->schema([
+            Section::make($t('hashes'))->columnSpanFull()->columns(1)->collapsible()->schema([
                 TextEntry::make('original_sha256')->label($t('original_hash'))->fontFamily('mono')->copyable(),
                 TextEntry::make('stamped_sha256')->label($t('stamped_hash'))->fontFamily('mono')->copyable()->placeholder('—'),
                 TextEntry::make('signed_sha256')->label($t('signed_hash'))->fontFamily('mono')->copyable()->placeholder('—'),

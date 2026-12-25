@@ -8,6 +8,7 @@ use AmjadIqbal\FilamentDocumentSigning\Actions\VoidSigningRequestAction;
 use AmjadIqbal\FilamentDocumentSigning\Models\SigningRequest;
 use AmjadIqbal\FilamentDocumentSigning\Resources\SigningRequestResource;
 use Filament\Actions\Action;
+use Filament\Actions\ActionGroup;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
@@ -54,9 +55,11 @@ class SigningRequestsRelationManager extends RelationManager
                 Action::make('open')->label(__('filament-document-signing::signing.notifications.view'))->icon(Heroicon::OutlinedEye)->color('gray')
                     ->url(fn (SigningRequest $record): ?string => SigningRequestResource::urlFor($record))
                     ->visible(fn (SigningRequest $record): bool => SigningRequestResource::urlFor($record) !== null),
-                DownloadSignedPdfAction::make(),
-                RemindSignersAction::make(),
-                VoidSigningRequestAction::make(),
+                ActionGroup::make([
+                    DownloadSignedPdfAction::make(),
+                    RemindSignersAction::make(),
+                    VoidSigningRequestAction::make(),
+                ]),
             ]);
     }
 }

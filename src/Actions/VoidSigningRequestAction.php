@@ -29,6 +29,7 @@ class VoidSigningRequestAction extends Action
             ->icon(Heroicon::OutlinedNoSymbol)
             ->color('danger')
             ->requiresConfirmation()
+            ->modalIconColor('gray')
             ->modalHeading($t('void_heading'))
             ->modalDescription($t('void_body'))
             ->schema([Textarea::make('reason')->label($t('void_reason'))->rows(2)->maxLength(1000)])

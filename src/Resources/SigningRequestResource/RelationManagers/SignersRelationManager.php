@@ -5,6 +5,7 @@ namespace AmjadIqbal\FilamentDocumentSigning\Resources\SigningRequestResource\Re
 use AmjadIqbal\FilamentDocumentSigning\Actions\CopySigningLinkAction;
 use AmjadIqbal\FilamentDocumentSigning\Actions\ReplaceSigningLinkAction;
 use AmjadIqbal\FilamentDocumentSigning\Models\SigningRequest;
+use Filament\Actions\ActionGroup;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -40,14 +41,17 @@ class SignersRelationManager extends RelationManager
                 TextColumn::make('viewed_at')->label($t('viewed_at'))->since()->dateTimeTooltip()->placeholder('—'),
                 TextColumn::make('signed_at')->label($t('signed_at'))->since()->dateTimeTooltip()->placeholder('—'),
                 TextColumn::make('signature_method')->label($t('method'))
-                    ->formatStateUsing(fn (?string $state) => $state ? __('filament-document-signing::signing.certificate.method_'.$state) : null)->placeholder('—'),
+                    ->formatStateUsing(fn (?string $state) => $state ? __('filament-document-signing::signing.certificate.method_'.$state) : null)->placeholder('—')
+                    ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('ip_address')->label($t('ip'))->placeholder('—')->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('decline_reason')->label($t('decline_reason'))->wrap()->placeholder('—')
                     ->visible(fn (): bool => ($owner = $this->getOwnerRecord()) instanceof SigningRequest && $owner->signers()->whereNotNull('decline_reason')->exists()),
             ])
             ->recordActions([
-                CopySigningLinkAction::make(),
-                ReplaceSigningLinkAction::make(),
+                ActionGroup::make([
+                    CopySigningLinkAction::make(),
+                    ReplaceSigningLinkAction::make(),
+                ]),
             ]);
     }
 }
