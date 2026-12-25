@@ -34,7 +34,8 @@ sent for signature, and you can also upload any PDF.
 
 ## Requirements
 
-- PHP 8.2+ (8.3+ with Laravel 13), Laravel 12 or 13, Filament 4 or 5
+- PHP 8.3+, Laravel 12 or 13, Filament 4 or 5. (PHP 8.2 is not supported: since 2026-12-23 the only openspout
+  release without a known vulnerability, which Filament depends on, needs PHP 8.3.)
 - `ext-gd` (recommended: dompdf uses it to place the signature images on the certificate) and `ext-zlib`
 - A working mailer (for local testing, the `log` mailer or Mailpit)
 
