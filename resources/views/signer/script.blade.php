@@ -174,6 +174,16 @@
         form.submit();
     });
 
+    // A server error under a field goes away once the signer changes that field.
+    form.querySelectorAll('[aria-invalid="true"]').forEach((field) => {
+        field.addEventListener('input', () => {
+            field.removeAttribute('aria-invalid');
+            const err = document.getElementById(field.id + '-error');
+            if (err) err.hidden = true;
+        }, { once: true });
+        field.addEventListener('change', () => field.dispatchEvent(new Event('input')), { once: true });
+    });
+
     // Back/forward cache: a restored page must be usable again.
     window.addEventListener('pageshow', (e) => {
         if (!e.persisted) return;
