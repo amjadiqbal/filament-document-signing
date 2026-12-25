@@ -2,7 +2,7 @@
 
 All notable changes to `filament-document-signing` are documented here.
 
-## v1.0.0 - unreleased
+## v1.0.0 - 2026-12-25
 
 - Send a Record PDF or an uploaded PDF to 1–10 signers, all at once or in order.
 - Public signer page: draw or type a signature, confirm name and email, consent, decline with a reason.

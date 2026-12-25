@@ -14,7 +14,7 @@
         "pdf",
         "audit-trail"
     ],
-    "homepage": "https://github.com/amjadiqbal/filament-document-signing",
+    "homepage": "https://amjad.com.pk/filament/plugins/filament-document-signing",
     "license": "MIT",
     "type": "library",
     "authors": [
