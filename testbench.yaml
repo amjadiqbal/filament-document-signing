@@ -1,0 +1,4 @@
+providers:
+  - Spatie\LaravelPdf\PdfServiceProvider
+  - AmjadIqbal\FilamentRecordPdf\FilamentRecordPdfServiceProvider
+  - AmjadIqbal\FilamentDocumentSigning\DocumentSigningServiceProvider
