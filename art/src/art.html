@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  :root { --desk:#DCE2E9; --ink:#13161A; --muted:#3E4752; --pen:#1F3FD1; --flag:#F5E94A; --paper:#FFFFFF; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { width:100%; height:100%; }
+  body { background:var(--desk); color:var(--ink); font-family:Newsreader, serif; overflow:hidden; position:relative; }
+  .copy { position:absolute; }
+  .mark { width:var(--icon); height:var(--icon); display:block; }
+  h1 { font-weight:600; letter-spacing:-.015em; line-height:1.02; }
+  p.lede { color:var(--muted); font-weight:400; line-height:1.3; }
+  p.facts { color:var(--ink); font-weight:400; }
+  .sheet { position:absolute; background:var(--paper); box-shadow:0 1px 0 rgba(19,22,26,.08), 0 18px 40px -24px rgba(19,22,26,.35); }
+  .sheet img { display:block; width:100%; }
+  .contract { transform:rotate(-2.2deg); }
+  .cert { transform:rotate(1.6deg); padding:2.2% 2.4% 1%; }
+  .flag { position:absolute; background:var(--flag); color:var(--ink); font-weight:600; display:flex; align-items:center;
+          clip-path:polygon(0 0, 86% 0, 100% 50%, 86% 100%, 0 100%); transform:rotate(-2.2deg); }
+  .pen { position:absolute; transform:rotate(-2.2deg); }
+  .maker { position:absolute; font-family:"IBM Plex Mono", monospace; font-weight:500; color:var(--muted); }
+
+  /* hero 2560x1280 */
+  body.hero { --icon:150px; }
+  .hero .copy { left:150px; top:200px; width:1020px; }
+  .hero h1 { font-size:132px; margin-top:64px; }
+  .hero p.lede { font-size:46px; margin-top:44px; width:960px; }
+  .hero p.facts { font-size:34px; margin-top:52px; }
+  .hero .contract { left:1330px; top:120px; width:820px; }
+  .hero .cert { left:1600px; top:860px; width:880px; }
+  .hero .flag { left:1930px; top:700px; height:78px; padding:0 64px 0 28px; font-size:40px; }
+  .hero .pen { left:1430px; top:620px; width:470px; }
+  .hero .maker { left:150px; bottom:44px; font-size:24px; }
+
+  /* social 1280x640 */
+  body.social { --icon:84px; }
+  .social .copy { left:64px; top:64px; width:600px; }
+  .social h1 { font-size:68px; margin-top:28px; }
+  .social p.lede { font-size:27px; margin-top:22px; }
+  .social p.facts { font-size:21px; margin-top:26px; }
+  .social .contract { left:730px; top:40px; width:430px; }
+  .social .cert { left:790px; top:432px; width:470px; }
+  .social .flag { left:990px; top:330px; height:48px; padding:0 40px 0 18px; font-size:25px; }
+  .social .pen { left:790px; top:292px; width:220px; }
+  .social .maker { left:64px; bottom:22px; font-size:14px; }
+
+  /* filament directory 2560x1440 */
+  body.dir { --icon:170px; }
+  .dir .copy { left:160px; top:250px; width:1080px; }
+  .dir h1 { font-size:144px; margin-top:70px; }
+  .dir p.lede { font-size:50px; margin-top:48px; }
+  .dir p.facts { font-size:36px; margin-top:56px; }
+  .dir .contract { left:1340px; top:120px; width:900px; }
+  .dir .cert { left:1580px; top:960px; width:920px; }
+  .dir .flag { left:1960px; top:780px; height:84px; padding:0 70px 0 30px; font-size:44px; }
+  .dir .pen { left:1450px; top:690px; width:500px; }
+  .dir .maker { left:160px; bottom:44px; font-size:24px; }
+</style></head>
+<body>
+<script>document.body.className = location.hash.slice(1) || 'hero';</script>
+<div class="copy">
+  <img class="mark" src="../icon.svg" alt="">
+  <h1>Document Signing for Filament</h1>
+  <p class="lede">Send a record&rsquo;s PDF to signers, let them draw or type their signature, and get back the stamped PDF with an audit certificate.</p>
+  <p class="facts">Free and MIT &middot; Filament 4 and 5 &middot; runs on your own server</p>
+</div>
+<div class="sheet contract"><img src="contract-page.png" alt=""></div>
+<!-- the pen stroke: a drawn signature crossing the contract's blank space, as a signer would on the signing page -->
+<svg class="pen" viewBox="0 0 400 160" fill="none"><path d="M8 120 C30 70 52 22 74 30 C98 40 60 126 52 138 C46 148 66 150 84 116 C96 94 108 92 108 110 C108 128 124 126 138 100 C150 80 160 82 158 100 C156 120 176 118 196 92 C210 74 230 70 236 86 C242 104 262 104 300 84 C350 58 430 52 592 46" stroke="#1F3FD1" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 152 H400" stroke="#13161A" stroke-width="2"/></svg>
+<div class="flag">Sign here</div>
+<div class="sheet cert"><img src="certificate-signature.png" alt=""></div>
+<div class="maker">amjadiqbal / filament</div>
+</body></html>

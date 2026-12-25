@@ -1,3 +1,5 @@
+<p align="center"><img alt="Document Signing for Filament: a contract with a yellow 'Sign here' tab and its signature certificate" src="https://raw.githubusercontent.com/amjadiqbal/filament-document-signing/main/art/hero.png" width="100%"></p>
+
 # Document Signing for Filament
 
 Send a PDF for signature from inside your Filament 4 or 5 panel. Signers open a private link, read the
